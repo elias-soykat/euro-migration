@@ -296,9 +296,17 @@
                 if (data.new_cards_count > 0) {
                     elements.updateStatusBanner.classList.add('success');
                     elements.statusBannerIcon.textContent = '🎉';
-                    elements.statusBannerTitle.textContent = 'New Cards Retrieved & Saved Permanently';
-                    elements.statusBannerMsg.textContent = `${data.message} Stored in ${updated ? updated.output_file : 'JSON file'}. Latest confirmed serial: ${data.latest_serial_number}. Checked at ${data.check_time}.`;
+                    elements.statusBannerTitle.textContent = data.persistence_warning
+                        ? 'New Cards Fetched (Remote Sync Warning)'
+                        : 'New Cards Retrieved & Saved Permanently';
+                    const baseMsg = `${data.message} Stored in ${updated ? updated.output_file : 'JSON file'}. Latest confirmed serial: ${data.latest_serial_number}. Checked at ${data.check_time}.`;
+                    elements.statusBannerMsg.textContent = data.persistence_warning
+                        ? `${baseMsg} Warning: ${data.persistence_warning}`
+                        : baseMsg;
                     showToast(`Found ${data.new_cards_count} new card(s) for ${data.country_name}!`, 'success');
+                    if (data.persistence_warning) {
+                        showToast(`Remote save warning: ${data.persistence_warning}`, 'error');
+                    }
                     state.page = 1;
                     fetchCards();
                 } else {

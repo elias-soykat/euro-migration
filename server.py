@@ -10,10 +10,12 @@ import sys
 import json
 import time
 import datetime
+import threading
 import urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import requests
 from bs4 import BeautifulSoup
+import gist_store
 
 WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(WORKSPACE_DIR, "public")
@@ -36,6 +38,67 @@ COUNTRY_META = {
 
 # In-memory dataset cache: (code, year) -> {"mtime": float, "data": list}
 DATASET_CACHE = {}
+DATA_LOCK = threading.Lock()
+REMOTE_SYNC_DONE = False
+
+
+def merge_and_save_country_records(code, year, new_records, check_time_str=None):
+    """Merge records into <slug>_<year>.json atomically and update summary_<year>.json."""
+    filepath = get_country_filepath(code, year)
+    if not filepath:
+        return [], 6000001
+
+    with DATA_LOCK:
+        existing_records = []
+        if os.path.exists(filepath):
+            try:
+                with open(filepath, "r", encoding="utf-8") as f:
+                    existing_records = json.load(f)
+            except Exception as e:
+                print(f"Error reading {filepath}: {e}")
+
+        sn_map = {int(r["serial_number"]): r for r in existing_records if "serial_number" in r}
+        for nc in new_records:
+            if "serial_number" in nc:
+                sn_map[int(nc["serial_number"])] = nc
+
+        merged_records = sorted(sn_map.values(), key=lambda x: int(x["serial_number"]))
+        tmp_filepath = filepath + ".tmp"
+        with open(tmp_filepath, "w", encoding="utf-8") as f:
+            json.dump(merged_records, f, indent=2, ensure_ascii=False)
+        os.replace(tmp_filepath, filepath)
+
+        cache_key = (code, str(year))
+        if cache_key in DATASET_CACHE:
+            del DATASET_CACHE[cache_key]
+
+        updated_highest = max(sn_map.keys()) if sn_map else 6000001
+        last_rec = merged_records[-1] if merged_records else {}
+        if check_time_str and merged_records:
+            update_summary_entry(code, year, updated_highest, len(merged_records), last_rec, check_time_str)
+
+        return merged_records, updated_highest
+
+
+def ensure_remote_synced():
+    """Hydrate any persisted cards from GitHub Gist into local JSON files once per boot."""
+    global REMOTE_SYNC_DONE
+    if REMOTE_SYNC_DONE or not gist_store.is_enabled():
+        REMOTE_SYNC_DONE = True
+        return
+
+    try:
+        overlays = gist_store.load_all_overlays()
+        restored_count = 0
+        sync_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        for (code, year), records in overlays.items():
+            if code in COUNTRY_META and records:
+                merge_and_save_country_records(code, year, records, check_time_str=sync_time)
+                restored_count += len(records)
+        REMOTE_SYNC_DONE = True
+        print(f"[GistSync] Restored {restored_count} persisted card(s) across {len(overlays)} dataset(s).", flush=True)
+    except Exception as e:
+        print(f"[GistSync] Warning: could not load remote overlays: {e}", flush=True)
 
 def clean_text(text):
     if not text:
@@ -337,15 +400,25 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
         path = parsed.path
         params = urllib.parse.parse_qs(parsed.query)
 
-        if path == "/api/years":
+        if path == "/api/health":
+            self.send_json({
+                "status": "ok",
+                "remote_persistence": gist_store.is_enabled()
+            })
+        elif path == "/api/years":
+            ensure_remote_synced()
             self.handle_get_years()
         elif path == "/api/countries":
+            ensure_remote_synced()
             self.handle_get_countries(params)
         elif path == "/api/cards":
+            ensure_remote_synced()
             self.handle_get_cards(params)
         elif path == "/api/card":
+            ensure_remote_synced()
             self.handle_get_card(params)
         elif path == "/api/stats":
+            ensure_remote_synced()
             self.handle_get_stats(params)
         else:
             # Serve static files from public/
@@ -641,12 +714,14 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
             "Accept-Language": "en-US,en;q=0.9"
         })
 
+        ensure_remote_synced()
+
         all_new_cards = []
         errors_encountered = []
+        persistence_warnings = []
         latest_serials_by_year = {}
 
         for target_year in years_to_check:
-            filepath = get_country_filepath(code, target_year)
             existing_records = get_country_records_for_year(code, target_year)
             current_highest = max([r["serial_number"] for r in existing_records]) if existing_records else 6000000
             start_probe_sn = current_highest + 1
@@ -694,37 +769,30 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
 
             # Save if new cards found for this year
             if new_cards_this_year:
-                sn_map = {r["serial_number"]: r for r in existing_records}
-                for nc in new_cards_this_year:
-                    sn_map[nc["serial_number"]] = nc
-
-                merged_records = sorted(sn_map.values(), key=lambda x: x["serial_number"])
-
-                tmp_filepath = filepath + ".tmp"
-                with open(tmp_filepath, "w", encoding="utf-8") as f:
-                    json.dump(merged_records, f, indent=2, ensure_ascii=False)
-                os.replace(tmp_filepath, filepath)
-
-                # Invalidate cache
-                cache_key = (code, target_year)
-                if cache_key in DATASET_CACHE:
-                    del DATASET_CACHE[cache_key]
-
-                updated_highest = max(sn_map.keys())
+                _, updated_highest = merge_and_save_country_records(
+                    code, target_year, new_cards_this_year, check_time_str=check_time_str
+                )
                 latest_serials_by_year[target_year] = updated_highest
-                last_rec = merged_records[-1]
-
-                update_summary_entry(code, target_year, updated_highest, len(merged_records), last_rec, check_time_str)
                 all_new_cards.extend(new_cards_this_year)
+
+                if gist_store.is_enabled():
+                    try:
+                        gist_store.save_overlay_records(code, target_year, new_cards_this_year)
+                    except Exception as e:
+                        warn_msg = f"Saved locally, but remote Gist sync failed for {code}-{target_year}: {e}"
+                        print(f"[GistSync] {warn_msg}", flush=True)
+                        persistence_warnings.append(warn_msg)
             else:
                 latest_serials_by_year[target_year] = current_highest
                 last_rec = existing_records[-1] if existing_records else {}
                 if existing_records:
-                    update_summary_entry(code, target_year, current_highest, len(existing_records), last_rec, check_time_str)
+                    with DATA_LOCK:
+                        update_summary_entry(code, target_year, current_highest, len(existing_records), last_rec, check_time_str)
 
         # Build response
         primary_year = years_to_check[0]
         total_valid = len(get_country_records(code, requested_year or "all"))
+        persistence_warning = "; ".join(persistence_warnings) if persistence_warnings else None
 
         if all_new_cards:
             self.send_json({
@@ -740,6 +808,7 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
                 "total_valid_records": total_valid,
                 "check_time": check_time_str,
                 "message": f"Successfully fetched and saved {len(all_new_cards)} newly issued card(s) for {country_name}!",
+                "persistence_warning": persistence_warning,
                 "errors": errors_encountered if errors_encountered else None
             })
         else:
@@ -756,13 +825,15 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
                 "total_valid_records": total_valid,
                 "check_time": check_time_str,
                 "message": "No new cards found.",
+                "persistence_warning": persistence_warning,
                 "errors": errors_encountered if errors_encountered else None
             })
 
 def run_server(port=8000):
+    ensure_remote_synced()
     server_address = ("0.0.0.0", port)
     httpd = ThreadingHTTPServer(server_address, DirectoryAPIHandler)
-    print(f"BMET Directory Server running at http://localhost:{port}/", flush=True)
+    print(f"BMET Directory Server running at http://0.0.0.0:{port}/ (remote persistence: {'enabled' if gist_store.is_enabled() else 'local-only'})", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
@@ -770,5 +841,6 @@ def run_server(port=8000):
         httpd.server_close()
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    default_port = sys.argv[1] if len(sys.argv) > 1 else "8000"
+    port = int(os.environ.get("PORT", default_port))
     run_server(port)
