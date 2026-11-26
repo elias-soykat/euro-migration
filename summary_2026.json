@@ -4,9 +4,9 @@
     "country_code": "PT",
     "output_file": "portugal_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6006573,
+    "highest_confirmed_serial_number": 6007643,
     "total_serial_numbers_checked": 6630,
-    "total_valid_records_found": 6573,
+    "total_valid_records_found": 7643,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -33,19 +33,20 @@
       "highest_record_issuance_date": "26/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "PT-I-2026-6006573",
-      "ec_date": "26/Oct/2026",
-      "candidate_name": "HRIDOY SHIL"
-    }
+      "ec_no": "PT-I-2026-6007643",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "JOY HOWLADER"
+    },
+    "last_checked_timestamp": "2026-11-27 01:59:58"
   },
   {
     "country_name": "Italy",
     "country_code": "IT",
     "output_file": "italy_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6008236,
+    "highest_confirmed_serial_number": 6009300,
     "total_serial_numbers_checked": 8293,
-    "total_valid_records_found": 8231,
+    "total_valid_records_found": 9295,
     "total_invalid_or_missing_records": 62,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "Internal unissued/missing serial numbers before highest (5): [6006568, 6006569, 6006570, 6006571, 6006572]",
@@ -72,19 +73,20 @@
       "highest_record_issuance_date": "26/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "IT-I-2026-6008236",
-      "ec_date": "26/Oct/2026",
-      "candidate_name": "JAHID HASSAN"
-    }
+      "ec_no": "IT-I-2026-6009300",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "TANVIR AHMED MOON"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:00"
   },
   {
     "country_name": "Greece",
     "country_code": "GR",
     "output_file": "greece_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6001531,
+    "highest_confirmed_serial_number": 6001727,
     "total_serial_numbers_checked": 1588,
-    "total_valid_records_found": 1531,
+    "total_valid_records_found": 1727,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -111,20 +113,20 @@
       "highest_record_issuance_date": "25/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "GR-I-2026-6001531",
-      "ec_date": "25/Oct/2026",
-      "candidate_name": "MD RAFIQUL ISLAM"
+      "ec_no": "GR-I-2026-6001727",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "MD FAISAL KHAN ABIR"
     },
-    "last_checked_timestamp": "2026-10-27 00:02:00"
+    "last_checked_timestamp": "2026-11-27 02:00:02"
   },
   {
     "country_name": "Cyprus",
     "country_code": "CY",
     "output_file": "cyprus_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6002387,
+    "highest_confirmed_serial_number": 6002642,
     "total_serial_numbers_checked": 2444,
-    "total_valid_records_found": 2387,
+    "total_valid_records_found": 2642,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -151,19 +153,20 @@
       "highest_record_issuance_date": "19/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "CY-I-2026-6000001",
-      "ec_date": "05/Jan/2026",
-      "candidate_name": "Rashed Biswas"
-    }
+      "ec_no": "CY-I-2026-6002642",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "MAHBUB ALAM"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:04"
   },
   {
     "country_name": "North Macedonia",
     "country_code": "MK",
     "output_file": "north_macedonia_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6001462,
+    "highest_confirmed_serial_number": 6001659,
     "total_serial_numbers_checked": 1519,
-    "total_valid_records_found": 1462,
+    "total_valid_records_found": 1659,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -190,19 +193,20 @@
       "highest_record_issuance_date": "20/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "MK-I-2026-6001462",
-      "ec_date": "20/Oct/2026",
-      "candidate_name": "SANJIDA KHATUN"
-    }
+      "ec_no": "MK-I-2026-6001659",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "RIFAT HASAN"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:05"
   },
   {
     "country_name": "Romania",
     "country_code": "RO",
     "output_file": "romania_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6001094,
+    "highest_confirmed_serial_number": 6001295,
     "total_serial_numbers_checked": 1151,
-    "total_valid_records_found": 1094,
+    "total_valid_records_found": 1295,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -229,10 +233,11 @@
       "highest_record_issuance_date": "25/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "RO-I-2026-6001094",
-      "ec_date": "25/Oct/2026",
-      "candidate_name": "SHIHAB ALAM SHIPU"
-    }
+      "ec_no": "RO-I-2026-6001295",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "PALASH MAZUMDER"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:07"
   },
   {
     "country_name": "Moldova",
@@ -271,16 +276,17 @@
       "ec_no": "MD-I-2026-6000774",
       "ec_date": "17/Oct/2026",
       "candidate_name": "MD RAKIBUL ISLAM"
-    }
+    },
+    "last_checked_timestamp": "2026-11-27 01:58:39"
   },
   {
     "country_name": "Malta",
     "country_code": "MT",
     "output_file": "malta_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6000606,
+    "highest_confirmed_serial_number": 6000739,
     "total_serial_numbers_checked": 663,
-    "total_valid_records_found": 606,
+    "total_valid_records_found": 739,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -307,19 +313,20 @@
       "highest_record_issuance_date": "18/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "MT-I-2026-6000606",
-      "ec_date": "18/Oct/2026",
-      "candidate_name": "ABDULLAH AL SAHED EMON"
-    }
+      "ec_no": "MT-I-2026-6000739",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "AMIT DAS"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:08"
   },
   {
     "country_name": "Slovenia",
     "country_code": "SI",
     "output_file": "slovenia_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6000289,
+    "highest_confirmed_serial_number": 6000363,
     "total_serial_numbers_checked": 346,
-    "total_valid_records_found": 289,
+    "total_valid_records_found": 363,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -346,10 +353,11 @@
       "highest_record_issuance_date": "26/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "SI-I-2026-6000289",
-      "ec_date": "26/Oct/2026",
-      "candidate_name": "ABU SATTAR"
-    }
+      "ec_no": "SI-I-2026-6000363",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "MD JAMAL UDDIN SHIPLU"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:09"
   },
   {
     "country_name": "Serbia",
@@ -389,16 +397,16 @@
       "ec_date": "03/Sep/2026",
       "candidate_name": "NAZIM UDDIN"
     },
-    "last_checked_timestamp": "2026-10-26 23:53:24"
+    "last_checked_timestamp": "2026-11-27 01:59:25"
   },
   {
     "country_name": "Bulgaria",
     "country_code": "BG",
     "output_file": "bulgaria_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6000240,
+    "highest_confirmed_serial_number": 6000322,
     "total_serial_numbers_checked": 297,
-    "total_valid_records_found": 240,
+    "total_valid_records_found": 322,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -425,19 +433,20 @@
       "highest_record_issuance_date": "19/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "BG-I-2026-6000240",
-      "ec_date": "19/Oct/2026",
-      "candidate_name": "ABDULLAH AL MASUD"
-    }
+      "ec_no": "BG-I-2026-6000322",
+      "ec_date": "25/Nov/2026",
+      "candidate_name": "NAZRUL ISLAM"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:11"
   },
   {
     "country_name": "Bosnia and Herzegovina",
     "country_code": "BA",
     "output_file": "bosnia_and_herzegovina_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6000237,
+    "highest_confirmed_serial_number": 6000268,
     "total_serial_numbers_checked": 294,
-    "total_valid_records_found": 237,
+    "total_valid_records_found": 268,
     "total_invalid_or_missing_records": 57,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "No internal serial gaps; perfectly contiguous from 6000001 up to highest confirmed serial.",
@@ -464,9 +473,10 @@
       "highest_record_issuance_date": "13/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "BA-I-2026-6000237",
-      "ec_date": "13/Oct/2026",
-      "candidate_name": "MD AMIR SOHEL"
-    }
+      "ec_no": "BA-I-2026-6000268",
+      "ec_date": "26/Nov/2026",
+      "candidate_name": "TANZIM HOSSAIN MOLLAH"
+    },
+    "last_checked_timestamp": "2026-11-27 02:00:15"
   }
 ]
