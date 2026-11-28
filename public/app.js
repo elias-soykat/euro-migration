@@ -89,8 +89,7 @@ if (typeof document !== 'undefined') {
         viewMode: 'table',            // 'table' | 'grid' | 'top_employers' | 'top_agencies'
         topLimit: 10,                 // 10 | 20
         isLoadingCards: false,
-        isCheckingNew: false,
-        activeCardModal: null
+        isCheckingNew: false
     };
 
     // DOM Elements
@@ -158,21 +157,7 @@ if (typeof document !== 'undefined') {
         topLimit20Btn: document.getElementById('topLimit20Btn'),
         paginationBar: document.getElementById('paginationBar'),
         paginationInfo: document.getElementById('paginationInfo'),
-        paginationControls: document.getElementById('paginationControls'),
-
-        // Modal
-        cardDetailModal: document.getElementById('cardDetailModal'),
-        modalCloseBtn: document.getElementById('modalCloseBtn'),
-        modalFlag: document.getElementById('modalFlag'),
-        modalTitle: document.getElementById('modalTitle'),
-        modalEcNo: document.getElementById('modalEcNo'),
-        modalAvatarIcon: document.getElementById('modalAvatarIcon'),
-        modalCandidateName: document.getElementById('modalCandidateName'),
-        modalEcDate: document.getElementById('modalEcDate'),
-        modalCountryBadge: document.getElementById('modalCountryBadge'),
-        modalClearanceGrid: document.getElementById('modalClearanceGrid'),
-        modalAgencyGrid: document.getElementById('modalAgencyGrid'),
-        modalVerifyUrlBtn: document.getElementById('modalVerifyUrlBtn')
+        paginationControls: document.getElementById('paginationControls')
     };
 
     // Helper: Format Number with commas
@@ -750,6 +735,7 @@ if (typeof document !== 'undefined') {
             const agencyName = agency.name || '—';
             const agencyDetails = agency.license_no ? `${agencyName} (${agency.license_no})` : agencyName;
             const cardYear = getCardYear(card) || '—';
+            const verifyUrl = getCardVerifyUrl(card);
 
             tr.innerHTML = `
                 <td>
@@ -771,17 +757,11 @@ if (typeof document !== 'undefined') {
                     ${agencyDetails}
                 </td>
                 <td style="text-align: right;">
-                    <button class="btn btn-secondary btn-sm btn-card-details" data-sn="${card.serial_number}">
+                    <a class="btn btn-secondary btn-sm btn-card-details" href="${verifyUrl}" target="_blank" rel="noopener noreferrer">
                         View
-                    </button>
+                    </a>
                 </td>
             `;
-
-            tr.querySelector('.btn-card-details').addEventListener('click', () => openCardModal(card));
-            tr.addEventListener('click', (e) => {
-                if (!e.target.closest('button')) openCardModal(card);
-            });
-            tr.style.cursor = 'pointer';
 
             elements.cardsTableBody.appendChild(tr);
         });
@@ -797,6 +777,7 @@ if (typeof document !== 'undefined') {
             const agencyDetails = agency.license_no ? `${agencyName} (${agency.license_no})` : agencyName;
             const cardYear = getCardYear(card);
             const initials = getCandidateInitials(card.candidate_name);
+            const verifyUrl = getCardVerifyUrl(card);
 
             item.innerHTML = `
                 <div class="card-item-top">
@@ -816,10 +797,9 @@ if (typeof document !== 'undefined') {
                     <div>Employer: <strong style="color: var(--text-main);">${employer}</strong></div>
                     <div>Agency: <strong style="color: var(--text-main);">${agencyDetails}</strong></div>
                 </div>
-                <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 0.25rem;">View Clearance Details</button>
+                <a class="btn btn-secondary btn-sm" href="${verifyUrl}" target="_blank" rel="noopener noreferrer" style="width: 100%; margin-top: 0.25rem;">View</a>
             `;
 
-            item.addEventListener('click', () => openCardModal(card));
             elements.cardsGridContainer.appendChild(item);
         });
     }
@@ -867,73 +847,11 @@ if (typeof document !== 'undefined') {
         elements.paginationControls.appendChild(createBtn('»', totalPages, state.page === totalPages));
     }
 
-    // ==========================================================================
-    // Modal Details Rendering
-    // ==========================================================================
-
-    function renderDetailItem(label, val) {
-        if (!val || val === 'null' || val === 'None') val = '—';
-        return `
-            <div class="detail-item">
-                <span class="detail-label">${label}</span>
-                <span class="detail-val">${val}</span>
-            </div>
-        `;
-    }
-
-    function openCardModal(card) {
-        state.activeCardModal = card;
-
+    function getCardVerifyUrl(card) {
+        if (card.verification_url) return card.verification_url;
         const code = getCardCountryCode(card);
         const cardYear = getCardYear(card);
-        const meta = state.countries.find(c => c.country_code === code) || state.currentCountry;
-        const cName = meta?.country_name || code || 'Europe';
-
-        // Modal Flag & Title
-        elements.modalFlag.textContent = meta?.flag || '🌐';
-        elements.modalTitle.textContent = `${cName} Emigration Clearance`;
-        elements.modalEcNo.textContent = card.ec_no || `${code}-I-${cardYear}-${card.serial_number}`;
-
-        // Header Info
-        if (elements.modalAvatarIcon) {
-            elements.modalAvatarIcon.textContent = getCandidateInitials(card.candidate_name);
-        }
-        elements.modalCandidateName.textContent = card.candidate_name || 'N/A';
-        elements.modalEcDate.textContent = `EC Date: ${card.ec_date || 'N/A'}`;
-        elements.modalCountryBadge.textContent = `${meta?.flag || '🌐'} ${cName}${cardYear ? ` • Year ${cardYear}` : ''}`;
-
-        // Section 1: Clearance Details
-        const emp = card.employment || {};
-        const employer = emp.employer || card.employer || '—';
-
-        elements.modalClearanceGrid.innerHTML = `
-            ${renderDetailItem('Candidate Name', card.candidate_name)}
-            ${renderDetailItem('Destination Country', `${cName} (${code})`)}
-            ${renderDetailItem('Serial Number', card.serial_number)}
-            ${renderDetailItem('Issuance Year', cardYear || '—')}
-            ${renderDetailItem('EC No', card.ec_no)}
-            ${renderDetailItem('EC Date', card.ec_date)}
-            ${renderDetailItem('Employer', employer)}
-        `;
-
-        // Section 2: Recruiting Agency
-        const ra = card.recruiting_agency || {};
-        elements.modalAgencyGrid.innerHTML = `
-            ${renderDetailItem('Agency Name', ra.name)}
-            ${renderDetailItem('RL License No', ra.license_no)}
-            ${renderDetailItem('Contact Phone', ra.phone)}
-        `;
-
-        // Official Verify URL
-        const verifyUrl = card.verification_url || `https://raims.oep.gov.bd/ec-card/verify/${code}-I-${cardYear}-${card.serial_number}`;
-        elements.modalVerifyUrlBtn.href = verifyUrl;
-
-        elements.cardDetailModal.classList.remove('hidden');
-    }
-
-    function closeCardModal() {
-        elements.cardDetailModal.classList.add('hidden');
-        state.activeCardModal = null;
+        return `https://raims.oep.gov.bd/ec-card/verify/${code}-I-${cardYear}-${card.serial_number}`;
     }
 
     // ==========================================================================
@@ -1073,21 +991,6 @@ if (typeof document !== 'undefined') {
                 updateCardsDisplayVisibility();
             });
         }
-
-        // Modal actions
-        elements.modalCloseBtn.addEventListener('click', closeCardModal);
-
-        elements.cardDetailModal.addEventListener('click', (e) => {
-            if (e.target === elements.cardDetailModal) {
-                closeCardModal();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !elements.cardDetailModal.classList.contains('hidden')) {
-                closeCardModal();
-            }
-        });
     }
 
     // Initialization
