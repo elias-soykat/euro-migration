@@ -114627,5 +114627,95 @@
       "license_no": "RL2140",
       "phone": "01718364029"
     }
+  },
+  {
+    "serial_number": 6007644,
+    "ec_no": "PT-I-2026-6007644",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/PT-I-2026-6007644",
+    "candidate_name": "RAHUL CHANDRA BARMON",
+    "employment": {
+      "employer": "RAJ BHAR ENGINEERING UNIPESSOAL LDA,.;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6007645,
+    "ec_no": "PT-I-2026-6007645",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/PT-I-2026-6007645",
+    "candidate_name": "MD BABU MIA",
+    "employment": {
+      "employer": "RAJ BHAR ENGINEERING UNIPESSOAL LDA,.;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6007646,
+    "ec_no": "PT-I-2026-6007646",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/PT-I-2026-6007646",
+    "candidate_name": "MD SHIHAB UDDIN",
+    "employment": {
+      "employer": "RAJ BHAR ENGINEERING UNIPESSOAL LDA,.;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6007647,
+    "ec_no": "PT-I-2026-6007647",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/PT-I-2026-6007647",
+    "candidate_name": "KAZI MOMINUL ISLAM",
+    "employment": {
+      "employer": "RAJ BHAR ENGINEERING UNIPESSOAL LDA,.;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6007648,
+    "ec_no": "PT-I-2026-6007648",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/PT-I-2026-6007648",
+    "candidate_name": "MOHAMMAD SHAHID MIAH",
+    "employment": {
+      "employer": "RAJ BHAR ENGINEERING UNIPESSOAL LDA,.;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6007649,
+    "ec_no": "PT-I-2026-6007649",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/PT-I-2026-6007649",
+    "candidate_name": "MAKSUDUR RAHMAN FAHIM",
+    "employment": {
+      "employer": "FIPAL PORTO LDA`"
+    },
+    "recruiting_agency": {
+      "name": "LINK WORLD INTERNATIONAL LIMITED.",
+      "license_no": "RL2781",
+      "phone": "01731377353"
+    }
   }
 ]

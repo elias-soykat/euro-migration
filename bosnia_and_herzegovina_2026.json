@@ -4018,5 +4018,20 @@
       "license_no": "RL2112",
       "phone": "01913305550"
     }
+  },
+  {
+    "serial_number": 6000269,
+    "ec_no": "BA-I-2026-6000269",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/BA-I-2026-6000269",
+    "candidate_name": "MD SAHIN",
+    "employment": {
+      "employer": "K & D GLOBAL IMPORT EXPORT D.O.O"
+    },
+    "recruiting_agency": {
+      "name": "M/S ISRAT AIR INTERNATIONAL",
+      "license_no": "RL1471",
+      "phone": "01819135983"
+    }
   }
 ]

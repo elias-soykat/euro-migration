@@ -139358,5 +139358,110 @@
       "license_no": "RL2551",
       "phone": "01981311228"
     }
+  },
+  {
+    "serial_number": 6009301,
+    "ec_no": "IT-I-2026-6009301",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009301",
+    "candidate_name": "RAHUL CHANDO",
+    "employment": {
+      "employer": "DZ AUTOTRASPORTI SRLS;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6009302,
+    "ec_no": "IT-I-2026-6009302",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009302",
+    "candidate_name": "MEHEDI HASAN",
+    "employment": {
+      "employer": "DZ AUTOTRASPORTI SRLS;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6009303,
+    "ec_no": "IT-I-2026-6009303",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009303",
+    "candidate_name": "MD SIYAM MOLLICK",
+    "employment": {
+      "employer": "DZ AUTOTRASPORTI SRLS;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6009304,
+    "ec_no": "IT-I-2026-6009304",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009304",
+    "candidate_name": "SAKIN HOSSAIN",
+    "employment": {
+      "employer": "SALERNO DAVIDE;;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6009305,
+    "ec_no": "IT-I-2026-6009305",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009305",
+    "candidate_name": "MD ANOWAR HOSSIN",
+    "employment": {
+      "employer": "LEGGIO SANDRO;"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6009306,
+    "ec_no": "IT-I-2026-6009306",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009306",
+    "candidate_name": "TUFAYL HUSSEN",
+    "employment": {
+      "employer": "A AKTHER SAYADA"
+    },
+    "recruiting_agency": {
+      "name": "Shanin Recruiting Agency",
+      "license_no": "RL2171",
+      "phone": "01896026452"
+    }
+  },
+  {
+    "serial_number": 6009307,
+    "ec_no": "IT-I-2026-6009307",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/IT-I-2026-6009307",
+    "candidate_name": "MD RUBEL",
+    "employment": {
+      "employer": "AMINUL ISLAM SHAMIM"
+    },
+    "recruiting_agency": {
+      "name": "Shanin Recruiting Agency",
+      "license_no": "RL2171",
+      "phone": "01896026452"
+    }
   }
 ]

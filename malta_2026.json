@@ -11070,5 +11070,20 @@
       "license_no": "RL2233",
       "phone": "01819282905"
     }
+  },
+  {
+    "serial_number": 6000740,
+    "ec_no": "MT-I-2026-6000740",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/MT-I-2026-6000740",
+    "candidate_name": "ASHIK",
+    "employment": {
+      "employer": "ABERTAX TECHNOLOGIES LTD"
+    },
+    "recruiting_agency": {
+      "name": "LINK WORLD INTERNATIONAL LIMITED.",
+      "license_no": "RL2781",
+      "phone": "01731377353"
+    }
   }
 ]

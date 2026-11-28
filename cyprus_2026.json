@@ -39566,5 +39566,140 @@
       "license_no": "RL2233",
       "phone": "01819282905"
     }
+  },
+  {
+    "serial_number": 6002643,
+    "ec_no": "CY-I-2026-6002643",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002643",
+    "candidate_name": "ABDUR RAHIM MRIDHA",
+    "employment": {
+      "employer": "SKOUTARIS STEEL LTD"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002644,
+    "ec_no": "CY-I-2026-6002644",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002644",
+    "candidate_name": "MD SHAWON",
+    "employment": {
+      "employer": "C.&S. KARYDAS AUTOMOBILE SERVICES LTD"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002645,
+    "ec_no": "CY-I-2026-6002645",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002645",
+    "candidate_name": "JAMIR UDDIN",
+    "employment": {
+      "employer": "KYRIAKOS PANGERAS"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002646,
+    "ec_no": "CY-I-2026-6002646",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002646",
+    "candidate_name": "Sohag miah",
+    "employment": {
+      "employer": "MICHALAKIS PAPRIS TRADING LIMITED"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002647,
+    "ec_no": "CY-I-2026-6002647",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002647",
+    "candidate_name": "YEAKUB HOSAIN",
+    "employment": {
+      "employer": "PANAGIOTIS KKOMOR"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002648,
+    "ec_no": "CY-I-2026-6002648",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002648",
+    "candidate_name": "CHANCAL MAHMUD",
+    "employment": {
+      "employer": "KYRIACOS TSOLAKIS"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002649,
+    "ec_no": "CY-I-2026-6002649",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002649",
+    "candidate_name": "NAJMUL",
+    "employment": {
+      "employer": "G & A MARATHOVOUNIOTIS EMPOROI KREATON LIMITED"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002650,
+    "ec_no": "CY-I-2026-6002650",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002650",
+    "candidate_name": "MD SHAMIM",
+    "employment": {
+      "employer": "G & A MARATHOVOUNIOTIS EMPOROI KREATON LIMITED"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
+  },
+  {
+    "serial_number": 6002651,
+    "ec_no": "CY-I-2026-6002651",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/CY-I-2026-6002651",
+    "candidate_name": "MYMUNA SULTANA FARIHA",
+    "employment": {
+      "employer": "MICHALAKIS ANTONIADES 16 ARAFAT STR"
+    },
+    "recruiting_agency": {
+      "name": "Al Tayef Overseas",
+      "license_no": "RL1851",
+      "phone": "01914683388"
+    }
   }
 ]

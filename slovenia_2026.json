@@ -5439,5 +5439,20 @@
       "license_no": "RL1945",
       "phone": "01759383730"
     }
+  },
+  {
+    "serial_number": 6000364,
+    "ec_no": "SI-I-2026-6000364",
+    "ec_date": "28/Nov/2026",
+    "verification_url": "https://raims.oep.gov.bd/ec-card/verify/SI-I-2026-6000364",
+    "candidate_name": "SHARIFUL ISLAM BHUIYAN",
+    "employment": {
+      "employer": "Picerija Siska d.o.o"
+    },
+    "recruiting_agency": {
+      "name": "SARACEN CORPORATION",
+      "license_no": "RL2233",
+      "phone": "01819282905"
+    }
   }
 ]
