@@ -373,9 +373,51 @@ def parse_ec_date(date_str):
         pass
     return datetime.date.min
 
+
+def get_top_entities(records, field, limit=10):
+    """Aggregate and rank top employers or recruiting agencies by occurrence count."""
+    if not records or not isinstance(limit, int) or limit <= 0:
+        return []
+
+    counts = {}
+    variant_counts = {}
+    for r in records:
+        if not isinstance(r, dict):
+            continue
+        if field == "employer":
+            raw = (r.get("employment") or {}).get("employer") or r.get("employer") or ""
+        elif field in ("recruiting_agency", "agency"):
+            ra = r.get("recruiting_agency")
+            raw = ra.get("name", "") if isinstance(ra, dict) else (ra or "")
+        else:
+            raw = r.get(field) or ""
+
+        if not isinstance(raw, str):
+            continue
+        cleaned = " ".join(raw.split())
+        if not cleaned:
+            continue
+
+        key = cleaned.lower()
+        counts[key] = counts.get(key, 0) + 1
+        variants = variant_counts.setdefault(key, {})
+        variants[cleaned] = variants.get(cleaned, 0) + 1
+
+    ranked = []
+    for key, count in counts.items():
+        best_name = max(variant_counts[key].items(), key=lambda kv: (kv[1], kv[0]))[0]
+        ranked.append({"name": best_name, "count": count})
+
+    ranked.sort(key=lambda item: (-item["count"], item["name"].lower()))
+    return ranked[:limit]
+
 class DirectoryAPIHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=PUBLIC_DIR, **kwargs)
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+        super().end_headers()
 
     def send_json(self, data, status_code=200):
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -613,7 +655,9 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
             "page": page,
             "limit": limit,
             "total_pages": total_pages,
-            "cards": paginated_cards
+            "cards": paginated_cards,
+            "top_employers": get_top_entities(records, "employer", limit=20),
+            "top_agencies": get_top_entities(records, "recruiting_agency", limit=20)
         })
 
     def handle_get_card(self, params):

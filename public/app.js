@@ -3,6 +3,69 @@
  * European Migration Verification Portal (Year-Independent)
  */
 
+/**
+ * Pure helper to aggregate and rank top employers or recruiting agencies.
+ * Normalizes whitespace and case, ignores empty/null values, and sorts descending by count.
+ */
+function getTopEntities(records, field, limit = 10) {
+    if (!Array.isArray(records) || typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) {
+        return [];
+    }
+
+    const counts = new Map();
+    const variantCounts = new Map();
+
+    for (const record of records) {
+        if (!record || typeof record !== 'object') continue;
+
+        let raw = '';
+        if (field === 'employer') {
+            raw = record.employment?.employer ?? record.employer ?? '';
+        } else if (field === 'recruiting_agency' || field === 'agency') {
+            raw = typeof record.recruiting_agency === 'string'
+                ? record.recruiting_agency
+                : (record.recruiting_agency?.name ?? '');
+        } else {
+            raw = record[field] ?? '';
+        }
+
+        if (typeof raw !== 'string') continue;
+        const cleaned = raw.replace(/\s+/g, ' ').trim();
+        if (!cleaned) continue;
+
+        const key = cleaned.toLowerCase();
+        counts.set(key, (counts.get(key) || 0) + 1);
+
+        let variants = variantCounts.get(key);
+        if (!variants) {
+            variants = new Map();
+            variantCounts.set(key, variants);
+        }
+        variants.set(cleaned, (variants.get(cleaned) || 0) + 1);
+    }
+
+    const ranked = [];
+    for (const [key, count] of counts.entries()) {
+        let bestName = '';
+        let bestVariantCount = -1;
+        for (const [variant, vCount] of variantCounts.get(key).entries()) {
+            if (vCount > bestVariantCount || (vCount === bestVariantCount && variant < bestName)) {
+                bestName = variant;
+                bestVariantCount = vCount;
+            }
+        }
+        ranked.push({ name: bestName, count });
+    }
+
+    ranked.sort((a, b) => {
+        if (b.count !== a.count) return b.count - a.count;
+        return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    });
+
+    return ranked.slice(0, Math.floor(limit));
+}
+
+if (typeof document !== 'undefined') {
 (function () {
     'use strict';
 
@@ -15,13 +78,16 @@
         countries: [],
         currentCountry: null,
         cards: [],
+        topEmployers: [],
+        topAgencies: [],
         totalMatching: 0,
         page: 1,
         limit: 25,
         searchQuery: '',
         searchField: 'all',
         sortBy: 'serial_desc',
-        viewMode: 'table',            // 'table' | 'grid'
+        viewMode: 'table',            // 'table' | 'grid' | 'top_employers' | 'top_agencies'
+        topLimit: 10,                 // 10 | 20
         isLoadingCards: false,
         isCheckingNew: false,
         activeCardModal: null
@@ -50,6 +116,9 @@
         explorerCode: document.getElementById('explorerCode'),
         explorerCountryName: document.getElementById('explorerCountryName'),
         explorerCardSummary: document.getElementById('explorerCardSummary'),
+        explorerTopPills: document.getElementById('explorerTopPills'),
+        topEmployerPillVal: document.getElementById('topEmployerPillVal'),
+        topAgencyPillVal: document.getElementById('topAgencyPillVal'),
         checkNewCardsBtn: document.getElementById('checkNewCardsBtn'),
         syncIcon: document.getElementById('syncIcon'),
         checkNewBtnText: document.getElementById('checkNewBtnText'),
@@ -67,6 +136,8 @@
         sortBySelect: document.getElementById('sortBySelect'),
         viewTableBtn: document.getElementById('viewTableBtn'),
         viewGridBtn: document.getElementById('viewGridBtn'),
+        viewTopEmployersBtn: document.getElementById('viewTopEmployersBtn'),
+        viewTopAgenciesBtn: document.getElementById('viewTopAgenciesBtn'),
         pageLimitSelect: document.getElementById('pageLimitSelect'),
         resultsCountText: document.getElementById('resultsCountText'),
         activeQueryTag: document.getElementById('activeQueryTag'),
@@ -79,6 +150,12 @@
         cardsTableContainer: document.getElementById('cardsTableContainer'),
         cardsTableBody: document.getElementById('cardsTableBody'),
         cardsGridContainer: document.getElementById('cardsGridContainer'),
+        topEntitiesContainer: document.getElementById('topEntitiesContainer'),
+        topEntitiesTitle: document.getElementById('topEntitiesTitle'),
+        topEntityColHeader: document.getElementById('topEntityColHeader'),
+        topEntitiesTableBody: document.getElementById('topEntitiesTableBody'),
+        topLimit10Btn: document.getElementById('topLimit10Btn'),
+        topLimit20Btn: document.getElementById('topLimit20Btn'),
         paginationBar: document.getElementById('paginationBar'),
         paginationInfo: document.getElementById('paginationInfo'),
         paginationControls: document.getElementById('paginationControls'),
@@ -243,7 +320,15 @@
             state.cards = data.cards || [];
             state.totalMatching = data.total_matching || 0;
             state.page = data.page || 1;
+            state.topEmployers = Array.isArray(data.top_employers)
+                ? data.top_employers
+                : getTopEntities(state.cards, 'employer', 20);
+            state.topAgencies = Array.isArray(data.top_agencies)
+                ? data.top_agencies
+                : getTopEntities(state.cards, 'recruiting_agency', 20);
+            renderTopHeaderPills();
             renderCards();
+            renderTopEntities();
             renderPagination(data.total_pages || 1);
         } catch (err) {
             console.error('Failed to fetch cards:', err);
@@ -448,11 +533,15 @@
         state.page = 1;
         state.searchQuery = '';
         state.searchField = 'all';
+        state.topEmployers = [];
+        state.topAgencies = [];
         elements.cardSearchInput.value = '';
         elements.filterFieldSelect.value = 'all';
         elements.clearSearchBtn.classList.add('hidden');
         elements.updateStatusBanner.classList.add('hidden');
 
+        renderTopHeaderPills();
+        setViewMode('table');
         updateExplorerHeader();
         switchView('explorer');
         fetchCards();
@@ -474,18 +563,153 @@
         elements.explorerCardSummary.textContent = `${formatNum(c.total_valid_records)} verified clearance cards issued${yearLabel} • Latest serial: ${c.highest_confirmed_serial || '—'}`;
     }
 
+    function renderTopHeaderPills() {
+        if (!elements.explorerTopPills) return;
+        const topEmp = state.topEmployers[0];
+        const topAg = state.topAgencies[0];
+
+        if (!topEmp && !topAg) {
+            elements.explorerTopPills.classList.add('hidden');
+            return;
+        }
+
+        elements.topEmployerPillVal.textContent = topEmp
+            ? `${topEmp.name} (${formatNum(topEmp.count)})`
+            : '—';
+        elements.topAgencyPillVal.textContent = topAg
+            ? `${topAg.name} (${formatNum(topAg.count)})`
+            : '—';
+        elements.explorerTopPills.classList.remove('hidden');
+    }
+
+    function updateResultsMetaBar() {
+        if (state.viewMode === 'top_employers' || state.viewMode === 'top_agencies') {
+            const isEmployers = state.viewMode === 'top_employers';
+            const list = (isEmployers ? state.topEmployers : state.topAgencies).slice(0, state.topLimit);
+            const label = isEmployers ? 'Employers' : 'Recruiting Agencies';
+            elements.resultsCountText.textContent = list.length > 0
+                ? `Showing Top ${list.length} ${label}`
+                : `No ${label.toLowerCase()} found`;
+            return;
+        }
+
+        const start = (state.page - 1) * state.limit + 1;
+        const end = Math.min(state.page * state.limit, state.totalMatching);
+        elements.resultsCountText.textContent = state.totalMatching > 0
+            ? `Showing ${formatNum(start)} – ${formatNum(end)} of ${formatNum(state.totalMatching)} cards`
+            : '0 cards found';
+    }
+
+    function setViewMode(mode) {
+        state.viewMode = mode;
+        const btnMap = {
+            table: elements.viewTableBtn,
+            grid: elements.viewGridBtn,
+            top_employers: elements.viewTopEmployersBtn,
+            top_agencies: elements.viewTopAgenciesBtn
+        };
+        Object.entries(btnMap).forEach(([key, btn]) => {
+            if (btn) btn.classList.toggle('active', key === mode);
+        });
+
+        if (mode === 'top_employers' || mode === 'top_agencies') {
+            renderTopEntities();
+        }
+        updateResultsMetaBar();
+        updateCardsDisplayVisibility();
+    }
+
+    function filterCardsByEntity(entityName, field) {
+        state.searchQuery = entityName;
+        state.searchField = field;
+        state.page = 1;
+        elements.cardSearchInput.value = entityName;
+        elements.filterFieldSelect.value = field;
+        elements.clearSearchBtn.classList.toggle('hidden', !entityName);
+        setViewMode('table');
+        fetchCards();
+    }
+
+    function renderTopEntities() {
+        if (!elements.topEntitiesTableBody) return;
+        const isEmployers = state.viewMode !== 'top_agencies';
+        const source = isEmployers ? state.topEmployers : state.topAgencies;
+        const items = source.slice(0, state.topLimit);
+        const filterField = isEmployers ? 'employer' : 'agency';
+
+        elements.topEntitiesTitle.textContent = isEmployers
+            ? `Top ${state.topLimit} Employers`
+            : `Top ${state.topLimit} Recruiting Agencies`;
+        elements.topEntityColHeader.textContent = isEmployers ? 'Employer' : 'Recruiting Agency';
+        elements.topEntitiesTableBody.innerHTML = '';
+
+        items.forEach((item, idx) => {
+            const tr = document.createElement('tr');
+            tr.style.cursor = 'pointer';
+
+            const rankTd = document.createElement('td');
+            const rankBadge = document.createElement('span');
+            rankBadge.className = 'sn-badge';
+            rankBadge.textContent = `#${idx + 1}`;
+            rankTd.appendChild(rankBadge);
+
+            const nameTd = document.createElement('td');
+            nameTd.className = 'candidate-name-cell';
+            nameTd.textContent = item.name;
+
+            const countTd = document.createElement('td');
+            countTd.textContent = formatNum(item.count);
+
+            const actionTd = document.createElement('td');
+            actionTd.style.textAlign = 'right';
+            const filterBtn = document.createElement('button');
+            filterBtn.className = 'btn btn-secondary btn-sm';
+            filterBtn.type = 'button';
+            filterBtn.textContent = 'Filter Cards';
+            filterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                filterCardsByEntity(item.name, filterField);
+            });
+            actionTd.appendChild(filterBtn);
+
+            tr.append(rankTd, nameTd, countTd, actionTd);
+            tr.addEventListener('click', () => filterCardsByEntity(item.name, filterField));
+            elements.topEntitiesTableBody.appendChild(tr);
+        });
+    }
+
     function updateCardsDisplayVisibility() {
+        const isTopView = state.viewMode === 'top_employers' || state.viewMode === 'top_agencies';
+
         if (state.isLoadingCards) {
             elements.cardsLoadingState.classList.remove('hidden');
             elements.cardsEmptyState.classList.add('hidden');
             elements.cardsTableContainer.classList.add('hidden');
             elements.cardsGridContainer.classList.add('hidden');
+            elements.topEntitiesContainer.classList.add('hidden');
             elements.paginationBar.classList.add('hidden');
+        } else if (isTopView) {
+            const activeList = (state.viewMode === 'top_employers' ? state.topEmployers : state.topAgencies)
+                .slice(0, state.topLimit);
+            elements.cardsLoadingState.classList.add('hidden');
+            elements.cardsTableContainer.classList.add('hidden');
+            elements.cardsGridContainer.classList.add('hidden');
+            elements.paginationBar.classList.add('hidden');
+
+            if (activeList.length === 0) {
+                elements.topEntitiesContainer.classList.add('hidden');
+                elements.cardsEmptyState.classList.remove('hidden');
+                elements.emptyStateMsg.textContent = 'No employer or agency records available for this selection.';
+            } else {
+                elements.cardsEmptyState.classList.add('hidden');
+                elements.topEntitiesContainer.classList.remove('hidden');
+            }
         } else if (state.cards.length === 0) {
             elements.cardsLoadingState.classList.add('hidden');
             elements.cardsEmptyState.classList.remove('hidden');
             elements.cardsTableContainer.classList.add('hidden');
             elements.cardsGridContainer.classList.add('hidden');
+            elements.topEntitiesContainer.classList.add('hidden');
             elements.paginationBar.classList.add('hidden');
             elements.emptyStateMsg.textContent = state.searchQuery
                 ? `No cards match "${state.searchQuery}". Try different keywords or reset filter.`
@@ -493,6 +717,7 @@
         } else {
             elements.cardsLoadingState.classList.add('hidden');
             elements.cardsEmptyState.classList.add('hidden');
+            elements.topEntitiesContainer.classList.add('hidden');
             elements.paginationBar.classList.remove('hidden');
 
             if (state.viewMode === 'table') {
@@ -507,11 +732,7 @@
 
     function renderCards() {
         // Meta bar info
-        const start = (state.page - 1) * state.limit + 1;
-        const end = Math.min(state.page * state.limit, state.totalMatching);
-        elements.resultsCountText.textContent = state.totalMatching > 0
-            ? `Showing ${formatNum(start)} – ${formatNum(end)} of ${formatNum(state.totalMatching)} cards`
-            : '0 cards found';
+        updateResultsMetaBar();
 
         if (state.searchQuery) {
             elements.activeQueryTag.textContent = `Filtered: "${state.searchQuery}" (${state.searchField})`;
@@ -822,19 +1043,36 @@
         });
 
         // View toggle
-        elements.viewTableBtn.addEventListener('click', () => {
-            state.viewMode = 'table';
-            elements.viewTableBtn.classList.add('active');
-            elements.viewGridBtn.classList.remove('active');
-            updateCardsDisplayVisibility();
-        });
+        elements.viewTableBtn.addEventListener('click', () => setViewMode('table'));
+        elements.viewGridBtn.addEventListener('click', () => setViewMode('grid'));
+        if (elements.viewTopEmployersBtn) {
+            elements.viewTopEmployersBtn.addEventListener('click', () => setViewMode('top_employers'));
+        }
+        if (elements.viewTopAgenciesBtn) {
+            elements.viewTopAgenciesBtn.addEventListener('click', () => setViewMode('top_agencies'));
+        }
 
-        elements.viewGridBtn.addEventListener('click', () => {
-            state.viewMode = 'grid';
-            elements.viewGridBtn.classList.add('active');
-            elements.viewTableBtn.classList.remove('active');
-            updateCardsDisplayVisibility();
-        });
+        // Top 10 / Top 20 toggle
+        if (elements.topLimit10Btn) {
+            elements.topLimit10Btn.addEventListener('click', () => {
+                state.topLimit = 10;
+                elements.topLimit10Btn.classList.add('active');
+                elements.topLimit20Btn.classList.remove('active');
+                renderTopEntities();
+                updateResultsMetaBar();
+                updateCardsDisplayVisibility();
+            });
+        }
+        if (elements.topLimit20Btn) {
+            elements.topLimit20Btn.addEventListener('click', () => {
+                state.topLimit = 20;
+                elements.topLimit20Btn.classList.add('active');
+                elements.topLimit10Btn.classList.remove('active');
+                renderTopEntities();
+                updateResultsMetaBar();
+                updateCardsDisplayVisibility();
+            });
+        }
 
         // Modal actions
         elements.modalCloseBtn.addEventListener('click', closeCardModal);
@@ -865,3 +1103,8 @@
         init();
     }
 })();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { getTopEntities };
+}
