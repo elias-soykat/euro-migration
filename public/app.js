@@ -352,9 +352,11 @@
 
     function renderCountriesGrid() {
         const query = elements.countrySearchInput.value.trim().toLowerCase();
-        const filtered = state.countries.filter(c => {
-            return c.country_name.toLowerCase().includes(query) || c.country_code.toLowerCase().includes(query);
-        });
+        const filtered = state.countries
+            .filter(c => {
+                return c.country_name.toLowerCase().includes(query) || c.country_code.toLowerCase().includes(query);
+            })
+            .sort((a, b) => (b.total_valid_records || 0) - (a.total_valid_records || 0));
 
         elements.countriesGrid.innerHTML = '';
         if (filtered.length === 0) {

@@ -506,6 +506,8 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
                     "last_checked_timestamp": None
                 })
 
+        countries_resp.sort(key=lambda c: c["total_valid_records"], reverse=True)
+
         self.send_json({
             "selected_year": year_filter,
             "available_years": available_years,
@@ -658,6 +660,8 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
                 "total_valid_records": count,
                 "highest_serial": max([r["serial_number"] for r in records]) if records else 6000001
             })
+
+        countries_stats.sort(key=lambda c: c["total_valid_records"], reverse=True)
 
         self.send_json({
             "selected_year": year_filter,
