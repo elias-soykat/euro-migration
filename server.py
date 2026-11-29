@@ -259,7 +259,7 @@ def get_country_records_for_year(code, year):
 
 def get_country_records(code, year=None):
     code = code.upper()
-    if year and str(year).lower() != "all":
+    if year and str(year).lower() not in ("all", "auto"):
         return get_country_records_for_year(code, str(year))
 
     # All years: combine and deduplicate across all discovered years
@@ -493,7 +493,7 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
                 records = get_country_records_for_year(code, year_filter)
                 valid_count = len(records)
                 highest_sn = max([r["serial_number"] for r in records]) if records else 6000001
-                last_card = records[-1] if records else {}
+                last_card = next((r for r in reversed(records) if r.get("candidate_name")), records[-1] if records else {})
                 countries_resp.append({
                     "country_name": meta["name"],
                     "country_code": code,
@@ -528,7 +528,7 @@ class DirectoryAPIHandler(SimpleHTTPRequestHandler):
                             highest_sn = max_y_sn
                         all_records.extend(y_recs)
 
-                last_card = all_records[-1] if all_records else {}
+                last_card = next((r for r in reversed(all_records) if r.get("candidate_name")), all_records[-1] if all_records else {})
                 countries_resp.append({
                     "country_name": meta["name"],
                     "country_code": code,

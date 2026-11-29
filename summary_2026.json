@@ -36,17 +36,16 @@
       "ec_no": "PT-I-2026-6007649",
       "ec_date": "28/Nov/2026",
       "candidate_name": "MAKSUDUR RAHMAN FAHIM"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:17"
+    }
   },
   {
     "country_name": "Italy",
     "country_code": "IT",
     "output_file": "italy_2026.json",
     "starting_serial_number": 6000001,
-    "highest_confirmed_serial_number": 6009307,
+    "highest_confirmed_serial_number": 6009321,
     "total_serial_numbers_checked": 8293,
-    "total_valid_records_found": 9302,
+    "total_valid_records_found": 9316,
     "total_invalid_or_missing_records": 62,
     "last_available_record_confirmed": true,
     "errors_gaps_or_limitations": "Internal unissued/missing serial numbers before highest (5): [6006568, 6006569, 6006570, 6006571, 6006572]",
@@ -73,11 +72,11 @@
       "highest_record_issuance_date": "26/Oct/2026"
     },
     "last_record_details": {
-      "ec_no": "IT-I-2026-6009307",
-      "ec_date": "28/Nov/2026",
-      "candidate_name": "MD RUBEL"
+      "ec_no": "IT-I-2026-6009321",
+      "ec_date": "29/Nov/2026",
+      "candidate_name": "IBRAHIM IBNE ISMAIL"
     },
-    "last_checked_timestamp": "2026-11-29 00:24:16"
+    "last_checked_timestamp": "2026-11-29 19:32:31"
   },
   {
     "country_name": "Greece",
@@ -116,8 +115,7 @@
       "ec_no": "GR-I-2026-6001727",
       "ec_date": "26/Nov/2026",
       "candidate_name": "MD FAISAL KHAN ABIR"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:19"
+    }
   },
   {
     "country_name": "Cyprus",
@@ -156,8 +154,7 @@
       "ec_no": "CY-I-2026-6002651",
       "ec_date": "28/Nov/2026",
       "candidate_name": "MYMUNA SULTANA FARIHA"
-    },
-    "last_checked_timestamp": "2026-11-29 00:20:37"
+    }
   },
   {
     "country_name": "North Macedonia",
@@ -196,8 +193,7 @@
       "ec_no": "MK-I-2026-6001659",
       "ec_date": "26/Nov/2026",
       "candidate_name": "RIFAT HASAN"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:22"
+    }
   },
   {
     "country_name": "Romania",
@@ -236,8 +232,7 @@
       "ec_no": "RO-I-2026-6001295",
       "ec_date": "26/Nov/2026",
       "candidate_name": "PALASH MAZUMDER"
-    },
-    "last_checked_timestamp": "2026-11-27 02:00:07"
+    }
   },
   {
     "country_name": "Moldova",
@@ -276,8 +271,7 @@
       "ec_no": "MD-I-2026-6000774",
       "ec_date": "17/Oct/2026",
       "candidate_name": "MD RAKIBUL ISLAM"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:24"
+    }
   },
   {
     "country_name": "Malta",
@@ -316,8 +310,7 @@
       "ec_no": "MT-I-2026-6000740",
       "ec_date": "28/Nov/2026",
       "candidate_name": "ASHIK"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:25"
+    }
   },
   {
     "country_name": "Slovenia",
@@ -356,8 +349,7 @@
       "ec_no": "SI-I-2026-6000364",
       "ec_date": "28/Nov/2026",
       "candidate_name": "SHARIFUL ISLAM BHUIYAN"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:29"
+    }
   },
   {
     "country_name": "Serbia",
@@ -397,7 +389,7 @@
       "ec_date": "03/Sep/2026",
       "candidate_name": "NAZIM UDDIN"
     },
-    "last_checked_timestamp": "2026-11-27 01:59:25"
+    "last_checked_timestamp": "2026-11-29 19:32:21"
   },
   {
     "country_name": "Bulgaria",
@@ -436,8 +428,7 @@
       "ec_no": "BG-I-2026-6000322",
       "ec_date": "25/Nov/2026",
       "candidate_name": "NAZRUL ISLAM"
-    },
-    "last_checked_timestamp": "2026-11-29 00:22:31"
+    }
   },
   {
     "country_name": "Bosnia and Herzegovina",
@@ -476,7 +467,6 @@
       "ec_no": "BA-I-2026-6000269",
       "ec_date": "28/Nov/2026",
       "candidate_name": "MD SAHIN"
-    },
-    "last_checked_timestamp": "2026-11-29 00:20:54"
+    }
   }
 ]

@@ -79,6 +79,43 @@ class TopEntitiesAndServerTests(unittest.TestCase):
             self.assertEqual(emp_counts, sorted(emp_counts, reverse=True))
             self.assertEqual(ag_counts, sorted(ag_counts, reverse=True))
 
+    def test_2025_and_multi_year_endpoints(self):
+        years = server.discover_years()
+        self.assertIn("2025", years)
+        self.assertIn("2026", years)
+
+        handler = server.DirectoryAPIHandler.__new__(server.DirectoryAPIHandler)
+        responses = []
+        handler.send_json = lambda payload, status_code=200: responses.append((status_code, payload))
+
+        handler.handle_get_countries({"year": ["2025"]})
+        status, c2025 = responses.pop()
+        self.assertEqual(status, 200)
+        self.assertEqual(len(c2025["countries"]), 12)
+        rs_2025 = next(c for c in c2025["countries"] if c["country_code"] == "RS")
+        self.assertTrue(rs_2025["total_valid_records"] > 0)
+        self.assertTrue(rs_2025["last_record_details"]["candidate_name"])
+
+        handler.handle_get_countries({"year": ["all"]})
+        status, c_all = responses.pop()
+        self.assertEqual(status, 200)
+        pt_all = next(c for c in c_all["countries"] if c["country_code"] == "PT")
+        self.assertEqual(
+            pt_all["total_valid_records"],
+            pt_all["years_breakdown"]["2025"] + pt_all["years_breakdown"]["2026"],
+        )
+        self.assertEqual(
+            len(server.get_country_records("PT", "auto")),
+            pt_all["total_valid_records"],
+        )
+
+        handler.handle_get_cards({"country": ["PT"], "year": ["2025"], "limit": ["25"]})
+        status, cards_2025 = responses.pop()
+        self.assertEqual(status, 200)
+        self.assertEqual(cards_2025["total_records"], pt_all["years_breakdown"]["2025"])
+        self.assertTrue(all("PT-I-2025-" in c["ec_no"] for c in cards_2025["cards"]))
+        self.assertTrue(len(cards_2025["top_employers"]) > 0)
+
 
 if __name__ == "__main__":
     unittest.main()
